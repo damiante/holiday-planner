@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Holiday planner</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <aside>
+    <label class="picker">Holiday
+      <select id="picker"></select>
+    </label>
+    <div class="actions">
+      <button id="new">New</button>
+      <label class="button">Import<input id="file" type="file" accept=".json,application/json" aria-label="Import holiday file"></label>
+      <button id="export">Export</button>
+      <button id="ics">Export to calendar (ICS)</button>
+    </div>
+    <p id="message" role="status"></p>
+
+    <div id="published">
+      <p>You are viewing a published holiday.</p>
+      <button id="copy" class="primary">Edit a copy</button>
+    </div>
+
+    <fieldset id="editor">
+      <label>Holiday name
+        <input id="name" placeholder="Where are you off to?" autocomplete="off">
+      </label>
+      <p id="summary"></p>
+      <ol id="list"></ol>
+      <button id="add" class="primary">Add destination</button>
+    </fieldset>
+  </aside>
+
+  <main>
+    <header>
+      <h1 id="month"></h1>
+      <label class="snap"><input id="snap" type="checkbox" checked> Snap to months</label>
+      <nav>
+        <button id="previous" aria-label="Previous month">‹</button>
+        <button id="trip">Go to start</button>
+        <button id="next" aria-label="Next month">›</button>
+      </nav>
+    </header>
+    <div class="weekdays" aria-hidden="true">
+      <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+    </div>
+    <div id="calendar" tabindex="0" role="region" aria-label="Calendar"><div id="weeks"></div></div>
+  </main>
+
+  <dialog id="dialog" aria-labelledby="question">
+    <form method="dialog">
+      <p id="question"></p>
+      <button value="">Cancel</button>
+      <button id="confirm" value="yes" class="primary"></button>
+    </form>
+  </dialog>
+
+  <template id="row">
+    <li>
+      <div class="title">
+        <input class="name" placeholder="Destination" autocomplete="off">
+        <button class="up">↑</button>
+        <button class="down">↓</button>
+        <button class="remove">×</button>
+      </div>
+      <div class="dates">
+        <label>Start <input class="start" type="date" required></label>
+        <label>End <input class="end" type="date" required></label>
+      </div>
+      <div class="details">
+        <span class="nights"></span>
+        <label class="overnight"><input type="checkbox"> Overnight journey here</label>
+      </div>
+    </li>
+  </template>
+</body>
+</html>

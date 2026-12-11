@@ -1,0 +1,11 @@
+{
+  "name": "holiday-planner",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node --test",
+    "build": "node build.js",
+    "start": "node build.js && python3 -m http.server 8000 -d dist"
+  }
+}

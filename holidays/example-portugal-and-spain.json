@@ -1,0 +1,10 @@
+{
+  "name": "Example: Portugal and Spain",
+  "destinations": [
+    { "name": "Lisbon", "start": "2027-04-22", "end": "2027-04-27", "hue": 210 },
+    { "name": "Porto", "start": "2027-04-27", "end": "2027-05-01", "hue": 30 },
+    { "name": "Madrid", "start": "2027-05-02", "end": "2027-05-06", "hue": 120 },
+    { "name": "Granada", "start": "2027-05-06", "end": "2027-05-09", "hue": 300 },
+    { "name": "Barcelona", "start": "2027-05-09", "end": "2027-05-15", "hue": 75 }
+  ]
+}
