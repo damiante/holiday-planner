@@ -1,0 +1,59 @@
+{
+  "name": "Devhouse 3",
+  "destinations": [
+    {
+      "name": "Sapporo",
+      "start": "2027-02-18",
+      "end": "2027-02-25",
+      "hue": 255
+    },
+    {
+      "name": "Asahikawa",
+      "start": "2027-02-25",
+      "end": "2027-02-28",
+      "hue": 345
+    },
+    {
+      "name": "Wakkanai",
+      "start": "2027-02-28",
+      "end": "2027-03-02",
+      "hue": 210
+    },
+    {
+      "name": "Hakodate (stay in Yunokawa Onsen)",
+      "start": "2027-03-02",
+      "end": "2027-03-05",
+      "hue": 30
+    },
+    {
+      "name": "Aomori",
+      "start": "2027-03-05",
+      "end": "2027-03-09",
+      "hue": 120
+    },
+    {
+      "name": "Shinjo",
+      "start": "2027-03-09",
+      "end": "2027-03-11",
+      "hue": 75
+    },
+    {
+      "name": "Ginzan Onsen",
+      "start": "2027-03-11",
+      "end": "2027-03-12",
+      "hue": 300
+    },
+    {
+      "name": "Yonezawa",
+      "start": "2027-03-12",
+      "end": "2027-03-14",
+      "hue": 53
+    },
+    {
+      "name": "Tokyo",
+      "start": "2027-03-14",
+      "end": "2027-03-16",
+      "hue": 165
+    }
+  ]
+}
