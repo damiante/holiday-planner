@@ -15,6 +15,19 @@ let holiday = { name: '', destinations: [] }
 let published = '' // file name of the published holiday on screen, or '' when editing the draft
 let drag = null
 
+const isOn = (button) => button.ariaPressed === 'true'
+const root = document.documentElement
+const themes = document.querySelectorAll('#theme button')
+const showTheme = () => themes.forEach((button) => (button.ariaPressed = button.value === root.dataset.theme))
+for (const button of themes) {
+  button.onclick = () => {
+    root.dataset.theme = button.value
+    showTheme()
+    localStorage.theme = button.value
+  }
+}
+showTheme()
+
 const say = (text) => ($('message').textContent = text)
 
 /** An in-page confirm(): browser dialogs block automation such as Claude in Chrome. */
@@ -175,7 +188,7 @@ function renderList() {
     }
 
     find('.overnight').hidden = i === 0
-    find('.overnight input').onchange = (event) => change(setOvernight(all(), i, event.target.checked))
+    find('.overnight button').onclick = (event) => change(setOvernight(all(), i, !isOn(event.currentTarget)))
     row.addEventListener('focusin', () => reveal(i))
     return row
   }))
@@ -194,7 +207,7 @@ function syncList() {
     const name = d.name || `Destination ${i + 1}`
     const labels = {
       '.name': `Destination ${i + 1} name`, '.up': `Move ${name} earlier`, '.down': `Move ${name} later`, '.remove': `Remove ${name}`,
-      '.start': `${name} start date`, '.end': `${name} end date`, '.overnight input': `Overnight journey here, to ${name}`,
+      '.start': `${name} start date`, '.end': `${name} end date`, '.overnight button': `Overnight journey here, to ${name}`,
     }
     for (const [selector, label] of Object.entries(labels)) row.querySelector(selector).ariaLabel = label
     start.min = i ? edit(all, i, 'start', -Infinity)[i].start : '1900-01-01'
@@ -206,7 +219,7 @@ function syncList() {
     if (end !== document.activeElement) end.value = d.end
     const count = nights(d)
     row.querySelector('.nights').textContent = `${count} night${count === 1 ? '' : 's'}`
-    row.querySelector('.overnight input').checked = gapBefore(all, i) === 1
+    row.querySelector('.overnight button').ariaPressed = gapBefore(all, i) === 1
   })
   const long = { day: 'numeric', month: 'long', year: 'numeric' }
   $('summary').textContent = all.length
@@ -351,7 +364,7 @@ function snapToMonth() {
     if (Math.abs(calendar.scrollTop / rowHeight() - row) > 0.03) return scrollToRow(row)
     heading = null
   }
-  if (!$('snap').checked) return
+  if (!isOn($('snap'))) return
   const months = [...weeks.children].flatMap((week, row) => (week.classList.contains('first') ? row : []))
     .filter((row) => row <= weeks.children.length - 6)
   const position = calendar.scrollTop / rowHeight()
@@ -383,7 +396,8 @@ for (const type of ['touchstart', 'touchend', 'touchcancel']) {
 for (const type of ['wheel', 'touchstart', 'pointerdown', 'keydown']) {
   calendar.addEventListener(type, () => (heading = null), { passive: true })
 }
-$('snap').onchange = () => {
+$('snap').onclick = () => {
+  $('snap').ariaPressed = !isOn($('snap'))
   restingWeek = null
   snapToMonth()
 }

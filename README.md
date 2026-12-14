@@ -4,7 +4,7 @@ A static site for planning a holiday as a sequence of destinations on a continuo
 
 ## Run locally
 
-You need Node 22 or later and Python 3. There is nothing to install.
+You need Node 22 or later and Python 3. There is nothing to install, but the theme and fonts load from the internet.
 
 ```sh
 npm start
@@ -27,9 +27,9 @@ A holiday never has gaps, so changing one destination adjusts its neighbours:
 | Drag the middle | Change the previous destination's end date | It moves with everything after it, and the previous stay stretches or shrinks |
 | Drag the middle of the first destination | Change the first start date | The whole holiday moves |
 
-- Neighbouring destinations share the travel day. Tick **Overnight journey here** if you arrive the day after you leave.
+- Neighbouring destinations share the travel day. Turn on **Overnight journey here** if you arrive the day after you leave.
 - Click a destination on the calendar to jump to its name in the list. Press Escape to cancel a drag.
-- Untick **Snap to months** to stop the calendar at any week.
+- The calendar stops at any week. Turn on **Snap to months** to make it settle on the start of a month.
 - There is one draft, saved in your browser. Export it to keep it or move it elsewhere.
 
 ## Add a holiday to your calendar app
@@ -50,6 +50,10 @@ The build stops with a message if a holiday file is invalid, leaving the live si
 ## Use with Claude in Chrome
 
 Every control has a unique accessible name, such as "Lisbon start date", "Remove Porto" or "Drag to change Porto end date", and calendar days are named by full date. Confirmations appear in the page because browser pop-ups block the extension. Setting dates in the list is more reliable than dragging. Keep these names when changing the UI.
+
+## Design
+
+The look comes from the [Neon Riviera](https://github.com/damiante/design/tree/v1.0.0/neon-riviera) design system, loaded from a CDN at a pinned tag. To upgrade, change the tag in `site/index.html`, `CLAUDE.md` and here. `site/style.css` holds only layout and the parts the system lacks.
 
 ## Set up GitHub Pages
 

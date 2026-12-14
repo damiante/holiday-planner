@@ -1,10 +1,13 @@
 <!doctype html>
-<html lang="en-GB">
+<html lang="en-GB" data-theme="day">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Holiday planner</title>
   <link rel="icon" href="data:,">
+  <script>document.documentElement.dataset.theme = localStorage.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'day');</script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/damiante/design@v1.0.0/neon-riviera/tokens.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/damiante/design@v1.0.0/neon-riviera/components/bundle.css">
   <link rel="stylesheet" href="style.css">
   <script type="module" src="app.js"></script>
 </head>
@@ -14,16 +17,16 @@
       <select id="picker"></select>
     </label>
     <div class="actions">
-      <button id="new">New</button>
-      <label class="button">Import<input id="file" type="file" accept=".json,application/json" aria-label="Import holiday file"></label>
-      <button id="export">Export</button>
-      <button id="ics">Export to calendar (ICS)</button>
+      <button id="new" class="rv-btn rv-btn--outline">New</button>
+      <label class="rv-btn rv-btn--outline import">Import<input id="file" type="file" accept=".json,application/json" aria-label="Import holiday file"></label>
+      <button id="export" class="rv-btn rv-btn--outline">Export</button>
+      <button id="ics" class="rv-btn rv-btn--outline">Export to calendar (ICS)</button>
     </div>
     <p id="message" role="status"></p>
 
     <div id="published">
       <p>You are viewing a published holiday.</p>
-      <button id="copy" class="primary">Edit a copy</button>
+      <button id="copy" class="rv-btn rv-btn--primary rv-btn--block">Edit a copy</button>
     </div>
 
     <fieldset id="editor">
@@ -32,41 +35,42 @@
       </label>
       <p id="summary"></p>
       <ol id="list"></ol>
-      <button id="add" class="primary">Add destination</button>
+      <button id="add" class="rv-btn rv-btn--primary rv-btn--block">Add destination</button>
     </fieldset>
   </aside>
 
   <main>
     <header>
       <h1 id="month"></h1>
-      <label class="snap"><input id="snap" type="checkbox" checked> Snap to months</label>
+      <label class="snap">Snap to months <button id="snap" type="button" class="rv-switch" aria-pressed="false"><span class="rv-switch__track"><span class="rv-switch__knob"></span></span></button></label>
       <nav>
-        <button id="previous" aria-label="Previous month">‹</button>
-        <button id="trip">Go to start</button>
-        <button id="next" aria-label="Next month">›</button>
+        <button id="previous" class="rv-btn rv-btn--outline" aria-label="Previous month">‹</button>
+        <button id="trip" class="rv-btn rv-btn--outline">Go to start</button>
+        <button id="next" class="rv-btn rv-btn--outline" aria-label="Next month">›</button>
       </nav>
+      <div class="rv-seg" id="theme" role="group" aria-label="Theme"><button value="day">Day</button><button value="night">Night</button></div>
     </header>
-    <div class="weekdays" aria-hidden="true">
+    <div class="weekdays rv-eyebrow" aria-hidden="true">
       <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
     </div>
     <div id="calendar" tabindex="0" role="region" aria-label="Calendar"><div id="weeks"></div></div>
   </main>
 
   <dialog id="dialog" aria-labelledby="question">
-    <form method="dialog">
+    <form method="dialog" class="rv-card">
       <p id="question"></p>
-      <button value="">Cancel</button>
-      <button id="confirm" value="yes" class="primary"></button>
+      <button value="" class="rv-btn rv-btn--outline">Cancel</button>
+      <button id="confirm" value="yes" class="rv-btn rv-btn--primary"></button>
     </form>
   </dialog>
 
   <template id="row">
-    <li>
+    <li class="rv-card">
       <div class="title">
         <input class="name" placeholder="Destination" autocomplete="off">
-        <button class="up">↑</button>
-        <button class="down">↓</button>
-        <button class="remove">×</button>
+        <button class="rv-btn rv-btn--outline up">↑</button>
+        <button class="rv-btn rv-btn--outline down">↓</button>
+        <button class="rv-btn rv-btn--outline remove">×</button>
       </div>
       <div class="dates">
         <label>Start <input class="start" type="date" required></label>
@@ -74,7 +78,7 @@
       </div>
       <div class="details">
         <span class="nights"></span>
-        <label class="overnight"><input type="checkbox"> Overnight journey here</label>
+        <label class="overnight">Overnight journey here <button type="button" class="rv-switch"><span class="rv-switch__track"><span class="rv-switch__knob"></span></span></button></label>
       </div>
     </li>
   </template>
